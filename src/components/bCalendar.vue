@@ -536,7 +536,9 @@ export default {
         end = this.end.substr(0, 16);
       }
       if (this.name && this.details && this.start && this.end && this.tag) {
+        const uuid = require("uniqid");
         let event = {
+          id: uuid(),
           name: this.name,
           details: this.details,
           start: start,
@@ -548,6 +550,7 @@ export default {
           died: false,
           causeCompleted: ""
         };
+        console.log(event);
         await this.POST_EVENT(event);
       } else {
         alert("Проверьте все-ли поля заполнены....");

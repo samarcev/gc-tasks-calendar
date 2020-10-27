@@ -13,6 +13,7 @@ export default {
         const array = [];
         events.data.forEach(res => {
           let appData = res;
+          appData.id = res.id;
           appData.name = appData.username + " - " + appData.name;
           array.push(appData);
         });
@@ -21,12 +22,7 @@ export default {
     },
     async POST_EVENT({ commit }, event) {
       await axios
-        .post(`${api}/`, event, {
-          headers: {
-            "Content-Type": "application/json",
-            token: localStorage.getItem("token")
-          }
-        })
+        .post(`${api}/events/`, event)
         .then(res => {
           commit("Success");
           return res;
