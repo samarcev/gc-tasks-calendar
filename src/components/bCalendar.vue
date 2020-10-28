@@ -432,7 +432,6 @@
 </template>
 
 <script>
-import { db } from "@/main";
 import firebase from "firebase";
 import { mapActions } from "vuex";
 const intervalsDefault = {
@@ -523,6 +522,13 @@ export default {
   methods: {
     ...mapActions(["GET_ALL_EVENTS"]),
     ...mapActions(["POST_EVENT"]),
+    ...mapActions(["REMOVE_EVENT"]),
+    ...mapActions(["UPDATE_EVENT"]),
+
+    async getEvents() {
+      await this.GET_ALL_EVENTS();
+      this.events = this.$store.state.events.events;
+    },
     async addEvent() {
       this.addEventBtn = true;
       let start = this.start.substr(0, 10);
@@ -572,30 +578,31 @@ export default {
       end = "";
       this.causeCompleted = "";
     },
-    async getEvents() {
-      await this.GET_ALL_EVENTS();
-      this.events = this.$store.state.events.events;
+    async deleteEvent(ev) {
+      await this.REMOVE_EVENT(ev);
+      this.selectedOpen = false;
+      await this.getEvents();
     },
     async updateEvent(ev) {
-      await db
-        .collection("Events")
-        .doc(this.currentlyEditing)
-        .update({
+      await this.UPDATE_EVENT({
+        id: this.currentlyEditing,
+        data: {
           details: ev.details,
           tag: ev.tag
-        });
+        }
+      });
       this.selectedOpen = false;
       this.currentlyEditing = null;
     },
     async completedEvent(ev) {
       ev.completed = true;
-      await db
-        .collection("Events")
-        .doc(this.currentlyCause)
-        .update({
+      await this.UPDATE_EVENT({
+        id: this.currentlyCause,
+        data: {
           completed: ev.completed,
           causeCompleted: ev.causeCompleted
-        });
+        }
+      });
       this.selectedOpen = false;
       this.currentlyCause = null;
     },
@@ -613,20 +620,13 @@ export default {
         died: ev.died,
         causeCompleted: ev.causeCompleted
       };
-      await db
-        .collection("Events")
-        .doc(this.currentlyDie)
-        .set(appData);
+      await this.UPDATE_EVENT({
+        id: this.currentlyDie,
+        data: appData
+      });
       this.currentlyDie = null;
-      this.selectedOpen = false;
-    },
-    async deleteEvent(ev) {
-      await db
-        .collection("Events")
-        .doc(ev)
-        .delete();
-      this.selectedOpen = false;
       await this.getEvents();
+      this.selectedOpen = false;
     },
     editEvent(ev) {
       this.currentlyEditing = ev.id;

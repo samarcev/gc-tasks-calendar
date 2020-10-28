@@ -3661,19 +3661,6 @@
       "name": "показ 18.45",
       "end": "2020-09-17 19:00",
       "uid": "ETcxM0VH4EaNXfmUsJxyoKifvwE3"
-    },
-    {
-      "id": "1kgrym8lw",
-      "name": "1243",
-      "details": "12",
-      "start": "2020-10-27",
-      "end": "2020-10-27",
-      "tag": "Встреча",
-      "username": "Максим С.",
-      "uid": "1wg3fbkCRiU4zgdwkNFkO1Ki50D2",
-      "completed": false,
-      "died": false,
-      "causeCompleted": ""
     }
   ]
 }

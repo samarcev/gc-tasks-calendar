@@ -20,15 +20,49 @@ export default {
         commit("setAllEvents", array);
       });
     },
-    async POST_EVENT({ commit }, event) {
+    async POST_EVENT({ dispatch, commit }, event) {
+      const uid = await dispatch("getUid");
       await axios
-        .post(`${api}/events/`, event)
+        .post(`${api}/events/`, event, {
+          headers: {
+            Authorization: uid
+          }
+        })
         .then(res => {
           commit("Success");
           return res;
         })
         .catch(err => {
           console.log(err);
+        });
+    },
+    async REMOVE_EVENT({ dispatch, commit }, id) {
+      const uid = await dispatch("getUid");
+      await axios
+        .delete(`${api}/events/${id}`, {
+          headers: {
+            Authorization: uid
+          }
+        })
+        .then(res => {
+          console.log("Deleted");
+          return res;
+        })
+        .catch(err => {
+          commit("Status");
+          return err;
+        });
+    },
+    async UPDATE_EVENT({ dispatch }, { id, data }) {
+      const uid = dispatch("getUid");
+      await axios
+        .patch(`${api}/events/${id}`, data, {
+          headers: {
+            Authorization: uid
+          }
+        })
+        .then(res => {
+          return res;
         });
     }
   },

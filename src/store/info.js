@@ -11,8 +11,8 @@ export default {
     clearInfo(state) {
       state.info = { locale: state.info.locale };
     },
-    setError(state) {
-      state;
+    setError(state, error) {
+      state.error = error;
     }
   },
   actions: {
