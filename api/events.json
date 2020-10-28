@@ -3661,6 +3661,32 @@
       "name": "показ 18.45",
       "end": "2020-09-17 19:00",
       "uid": "ETcxM0VH4EaNXfmUsJxyoKifvwE3"
+    },
+    {
+      "id": "1kgt5oseb",
+      "name": "qwer",
+      "details": "qwer",
+      "start": "2020-10-28",
+      "end": "2020-10-28",
+      "tag": "Сделка",
+      "username": "Максим С.",
+      "uid": "1wg3fbkCRiU4zgdwkNFkO1Ki50D2",
+      "completed": true,
+      "died": false,
+      "causeCompleted": "wert"
+    },
+    {
+      "id": "1kgt5qhrp",
+      "name": "  wert",
+      "details": "wert",
+      "start": "2020-10-28",
+      "end": "2020-10-28",
+      "tag": "Фотосессия",
+      "username": "Максим С.",
+      "uid": "1wg3fbkCRiU4zgdwkNFkO1Ki50D2",
+      "completed": true,
+      "died": true,
+      "causeCompleted": "qwer"
     }
   ]
 }

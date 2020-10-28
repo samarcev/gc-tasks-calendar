@@ -29,11 +29,11 @@ export default {
           }
         })
         .then(res => {
-          commit("Success");
+          commit("Success", "Success");
           return res;
         })
         .catch(err => {
-          console.log(err);
+          commit("Success", err);
         });
     },
     async REMOVE_EVENT({ dispatch, commit }, id) {
@@ -63,12 +63,18 @@ export default {
         })
         .then(res => {
           return res;
+        })
+        .catch(err => {
+          console.log(err);
         });
     }
   },
   mutations: {
     setAllEvents(state, events) {
       state.events = events;
+    },
+    Success(state, msg) {
+      state.status = msg;
     }
   },
   getters: {

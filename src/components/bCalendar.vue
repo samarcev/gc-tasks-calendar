@@ -556,7 +556,6 @@ export default {
           died: false,
           causeCompleted: ""
         };
-        console.log(event);
         await this.POST_EVENT(event);
       } else {
         alert("Проверьте все-ли поля заполнены....");
@@ -603,6 +602,7 @@ export default {
           causeCompleted: ev.causeCompleted
         }
       });
+      await this.getEvents();
       this.selectedOpen = false;
       this.currentlyCause = null;
     },
@@ -624,6 +624,7 @@ export default {
         id: this.currentlyDie,
         data: appData
       });
+      console.log(appData);
       this.currentlyDie = null;
       await this.getEvents();
       this.selectedOpen = false;
